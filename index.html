@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Özel Aura Sağlık Merkezi | Sağlığınız İçin Buradayız</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+        }
+        .hero-gradient {
+            background: linear-gradient(135deg, #0f172a 0%, #0d9488 100%);
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.35s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+    <!-- Üst Bilgi Barı -->
+    <div class="bg-teal-900 text-teal-50 text-xs py-2 px-4 hidden md:block">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-6">
+                <span><i class="fa-solid fa-phone-volume mr-2 text-teal-300"></i>Acil Çağrı & Randevu: <strong>444 0 287</strong></span>
+                <span><i class="fa-solid fa-location-dot mr-2 text-teal-300"></i>Merkez Mah. Sağlık Bulvarı No: 42</span>
+            </div>
+            <div class="flex items-center space-x-4">
+                <span><i class="fa-solid fa-clock mr-1 text-teal-300"></i>7/24 Acil Servis Hizmeti</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigasyon -->
+    <header class="sticky top-0 z-40 glass-nav border-b border-slate-200/80 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center space-x-3 group">
+                    <div class="w-11 h-11 rounded-xl bg-teal-600 flex items-center justify-center text-white shadow-md shadow-teal-600/20 group-hover:bg-teal-700 transition">
+                        <i class="fa-solid fa-heart-pulse text-xl"></i>
+                    </div>
+                    <div>
+                        <span class="block text-lg font-extrabold tracking-tight text-slate-900 leading-none">ÖZEL AURA</span>
+                        <span class="text-xs font-semibold tracking-widest text-teal-600 uppercase">Sağlık Merkezi</span>
+                    </div>
+                </a>
+
+                <!-- Masaüstü Menü -->
+                <nav class="hidden md:flex items-center space-x-8 text-sm font-semibold text-slate-600">
+                    <a href="#poliklinikler" class="hover:text-teal-600 transition">Poliklinikler</a>
+                    <a href="#hekimler" class="hover:text-teal-600 transition">Hekim Kadromuz</a>
+                    <a href="#e-sonuc" class="hover:text-teal-600 transition">E-Sonuç Sorgula</a>
+                    <a href="#iletisim" class="hover:text-teal-600 transition">İletişim</a>
+                </nav>
+
+                <!-- Hızlı Aksiyonlar -->
+                <div class="flex items-center space-x-3">
+                    <a href="#e-sonuc" class="hidden sm:inline-flex items-center px-4 py-2.5 rounded-xl text-sm font-semibold text-teal-700 bg-teal-50 hover:bg-teal-100 border border-teal-200 transition">
+                        <i class="fa-solid fa-file-medical mr-2"></i>E-Sonuç
+                    </a>
+                    <button onclick="openAppointmentModal()" class="inline-flex items-center px-5 py-2.5 rounded-xl text-sm font-bold text-white bg-teal-600 hover:bg-teal-700 shadow-lg shadow-teal-600/25 transition cursor-pointer">
+                        <i class="fa-regular fa-calendar-check mr-2"></i>Online Randevu
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Bölümü -->
+    <section class="hero-gradient text-white relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10">
+            <svg class="h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+                <circle cx="85" cy="20" r="35" fill="white"/>
+                <circle cx="15" cy="85" r="25" fill="white"/>
+            </svg>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-teal-200 text-xs font-semibold tracking-wide">
+                        <span class="w-2 h-2 rounded-full bg-teal-400 mr-2 animate-pulse"></span>
+                        Modern Tıp Teknolojisi ve Uzman Kadro
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+                        Sağlığınız İçin <span class="text-teal-300">Güvenilir</span> ve Modern Çözümler
+                    </h1>
+                    <p class="text-lg text-slate-200 max-w-2xl leading-relaxed">
+                        Özel Aura Sağlık Merkezi olarak deneyimli hekim kadromuz, ileri tanı ünitelerimiz ve hasta odaklı yaklaşımımızla yanınızdayız.
+                    </p>
+                    <div class="flex flex-wrap gap-4 pt-2">
+                        <button onclick="openAppointmentModal()" class="px-7 py-4 rounded-2xl bg-white text-teal-900 font-bold text-sm hover:bg-teal-50 shadow-xl transition cursor-pointer flex items-center">
+                            <i class="fa-solid fa-calendar-plus mr-2.5 text-teal-600"></i>Hemen Randevu Al
+                        </button>
+                        <a href="#poliklinikler" class="px-7 py-4 rounded-2xl bg-teal-800/60 hover:bg-teal-800 border border-teal-400/30 text-white font-semibold text-sm transition flex items-center">
+                            <i class="fa-solid fa-stethoscope mr-2.5"></i>Poliklinikleri İncele
+                        </a>
+                    </div>
+                </div>
+
+                <!-- İstatistik / Hızlı Bilgi Kartı -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-7 space-y-6 shadow-2xl">
+                        <h3 class="text-lg font-bold text-white flex items-center">
+                            <i class="fa-solid fa-bolt text-teal-300 mr-2.5"></i>Hızlı İşlem Merkezi
+                        </h3>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div onclick="openAppointmentModal()" class="bg-white/10 hover:bg-white/20 p-4 rounded-2xl cursor-pointer transition border border-white/10">
+                                <i class="fa-solid fa-user-doctor text-2xl text-teal-300 mb-2"></i>
+                                <div class="font-bold text-sm">Poliklinik Randevusu</div>
+                                <div class="text-xs text-slate-300 mt-1">Hekim seçerek planlayın</div>
+                            </div>
+                            <a href="#e-sonuc" class="bg-white/10 hover:bg-white/20 p-4 rounded-2xl transition border border-white/10 block">
+                                <i class="fa-solid fa-vial-circle-check text-2xl text-teal-300 mb-2"></i>
+                                <div class="font-bold text-sm">Laboratuvar Sonuç</div>
+                                <div class="text-xs text-slate-300 mt-1">T.C. No ile görüntüleyin</div>
+                            </a>
+                        </div>
+                        <div class="pt-4 border-t border-white/15 grid grid-cols-3 text-center gap-2">
+                            <div>
+                                <div class="text-2xl font-extrabold text-teal-300">24+</div>
+                                <div class="text-xs text-slate-300">Uzman Hekim</div>
+                            </div>
+                            <div>
+                                <div class="text-2xl font-extrabold text-teal-300">12</div>
+                                <div class="text-xs text-slate-300">Tıbbi Birim</div>
+                            </div>
+                            <div>
+                                <div class="text-2xl font-extrabold text-teal-300">7/24</div>
+                                <div class="text-xs text-slate-300">Acil Bakım</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Poliklinikler & Filtreleme Bölümü -->
+    <section id="poliklinikler" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
+            <div>
+                <span class="text-teal-600 font-bold text-xs uppercase tracking-wider">Tıbbi Birimlerimiz</span>
+                <h2 class="text-3xl font-extrabold text-slate-900 mt-1">Polikliniklerimiz</h2>
+                <p class="text-slate-500 mt-2 text-sm max-w-xl">İhtiyacınız olan tıbbi birimi kategoriye göre filtreleyebilir veya arama yaparak doğrudan randevu oluşturabilirsiniz.</p>
+            </div>
+
+            <!-- Arama Kutusu -->
+            <div class="relative w-full md:w-80">
+                <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                <input type="text" id="clinicSearch" onkeyup="filterClinics()" placeholder="Poliklinik veya belirti ara..." class="w-full pl-11 pr-4 py-3 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent shadow-sm">
+            </div>
+        </div>
+
+        <!-- Kategori Filtre Butonları -->
+        <div class="flex flex-wrap gap-2.5 mb-8" id="categoryButtons">
+            <button onclick="setCategory('all', this)" class="cat-btn active px-4 py-2 rounded-xl text-xs font-bold bg-teal-600 text-white shadow-sm transition cursor-pointer">Tümü</button>
+            <button onclick="setCategory('dahili', this)" class="cat-btn px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 transition cursor-pointer">Dahili Bilimler</button>
+            <button onclick="setCategory('cerrahi', this)" class="cat-btn px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 transition cursor-pointer">Cerrahi Bilimler</button>
+            <button onclick="setCategory('cocuk', this)" class="cat-btn px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 transition cursor-pointer">Kadın & Çocuk</button>
+            <button onclick="setCategory('tani', this)" class="cat-btn px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 transition cursor-pointer">Tanı & Görüntüleme</button>
+        </div>
+
+        <!-- Poliklinik Kartları Grid -->
+        <div id="clinicsGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- JS ile doldurulacak -->
+        </div>
+        <div id="noClinicMsg" class="hidden text-center py-12 bg-white rounded-2xl border border-slate-200">
+            <i class="fa-regular fa-face-frown text-3xl text-slate-400 mb-2"></i>
+            <p class="text-slate-600 font-medium">Aradığınız kriterlere uygun poliklinik bulunamadı.</p>
+        </div>
+    </section>
+
+    <!-- Hekim Kadromuz -->
+    <section id="hekimler" class="py-20 bg-white border-y border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-teal-600 font-bold text-xs uppercase tracking-wider">Uzman Ekibimiz</span>
+                <h2 class="text-3xl font-extrabold text-slate-900 mt-1">Hekim Kadromuz</h2>
+                <p class="text-slate-500 mt-2 text-sm">Alanında uzman hekimlerimizle sağlığınız emin ellerde.</p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8" id="doctorsGrid">
+                <!-- JS ile doldurulacak -->
+            </div>
+        </div>
+    </section>
+
+    <!-- E-Sonuç Sorgulama Bölümü -->
+    <section id="e-sonuc" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-slate-900 rounded-3xl overflow-hidden shadow-2xl grid lg:grid-cols-12">
+            <div class="lg:col-span-5 p-8 sm:p-12 bg-gradient-to-br from-teal-700 to-teal-900 text-white flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-2xl bg-white/15 flex items-center justify-center mb-6">
+                        <i class="fa-solid fa-microscope text-2xl text-teal-200"></i>
+                    </div>
+                    <h2 class="text-3xl font-extrabold">E-Sonuç Sorgulama</h2>
+                    <p class="text-teal-100 text-sm mt-3 leading-relaxed">
+                        Laboratuvar tahlillerinizi ve radyoloji raporlarınızı hastanemize gelmenize gerek kalmadan online olarak görüntüleyebilirsiniz.
+                    </p>
+                </div>
+                <div class="mt-8 bg-black/20 rounded-2xl p-4 text-xs text-teal-100 space-y-1.5 border border-white/10">
+                    <div class="font-bold text-white"><i class="fa-solid fa-circle-info mr-1.5 text-teal-300"></i>Demo Test Bilgisi:</div>
+                    <div>T.C. Kimlik No: <code class="bg-white/15 px-1.5 py-0.5 rounded">11111111111</code></div>
+                    <div>Barkod / Protokol No: <code class="bg-white/15 px-1.5 py-0.5 rounded">202601</code></div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-7 p-8 sm:p-12 text-white">
+                <form onsubmit="queryResults(event)" class="space-y-5">
+                    <div class="grid sm:grid-cols-2 gap-5">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">T.C. Kimlik Numarası</label>
+                            <input type="text" id="tcInput" maxlength="11" required placeholder="11 haneli T.C. No" value="11111111111" class="w-full px-4 py-3.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Barkod / Protokol No</label>
+                            <input type="text" id="barcodeInput" required placeholder="Örn: 202601" value="202601" class="w-full px-4 py-3.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
+                        </div>
+                    </div>
+                    <button type="submit" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold text-sm transition cursor-pointer shadow-lg shadow-teal-500/20">
+                        <i class="fa-solid fa-magnifying-glass-chart mr-2"></i>Sonuçları Görüntüle
+                    </button>
+                </form>
+
+                <!-- Sonuç Gösterim Alanı -->
+                <div id="resultOutput" class="mt-8 hidden animate-fade-in">
+                    <!-- JS ile doldurulacak -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="iletisim" class="bg-slate-950 text-slate-400 py-14 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-3 gap-10">
+            <div>
+                <div class="flex items-center space-x-3 text-white mb-4">
+                    <div class="w-9 h-9 rounded-lg bg-teal-600 flex items-center justify-center">
+                        <i class="fa-solid fa-heart-pulse"></i>
+                    </div>
+                    <span class="font-extrabold text-lg">ÖZEL AURA SAĞLIK MERKEZİ</span>
+                </div>
+                <p class="text-sm leading-relaxed">Etik değerlere bağlı, hasta haklarına saygılı ve modern tıp teknolojileriyle donatılmış sağlık hizmetleri.</p>
+            </div>
+            <div>
+                <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Hızlı Erişim</h4>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="#poliklinikler" class="hover:text-teal-400 transition">Poliklinikler</a></li>
+                    <li><a href="#hekimler" class="hover:text-teal-400 transition">Hekim Kadromuz</a></li>
+                    <li><a href="#e-sonuc" class="hover:text-teal-400 transition">E-Sonuç Sorgulama</a></li>
+                    <li><button onclick="openAppointmentModal()" class="hover:text-teal-400 transition cursor-pointer">Online Randevu Al</button></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">İletişim & Adres</h4>
+                <ul class="space-y-2.5 text-sm">
+                    <li><i class="fa-solid fa-location-dot text-teal-500 mr-2"></i>Merkez Mah. Sağlık Bulvarı No: 42</li>
+                    <li><i class="fa-solid fa-phone text-teal-500 mr-2"></i>444 0 287 / (0212) 555 01 99</li>
+                    <li><i class="fa-solid fa-envelope text-teal-500 mr-2"></i>bilgi@ozelaurasaglik.com.tr</li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 pt-6 border-t border-slate-800/80 text-xs text-center">
+            &copy; 2026 Özel Aura Sağlık Merkezi. Tüm hakları saklıdır.
+        </div>
+    </footer>
+
+    <!-- Online Randevu Modalı -->
+    <div id="appointmentModal" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative animate-fade-in max-h-[90vh] overflow-y-auto">
+            <button onclick="closeAppointmentModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 cursor-pointer">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div id="appointmentFormContainer">
+                <div class="flex items-center space-x-3 mb-6">
+                    <div class="w-10 h-10 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center">
+                        <i class="fa-regular fa-calendar-check text-lg"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-extrabold text-slate-900">Online Randevu Oluştur</h3>
+                        <p class="text-xs text-slate-500">Poliklinik ve hekim seçerek randevunuzu tamamlayın.</p>
+                    </div>
+                </div>
+
+                <form onsubmit="submitAppointment(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">Poliklinik Seçimi</label>
+                        <select id="modalClinicSelect" onchange="updateDoctorsDropdown()" required class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-teal-500 focus:outline-none bg-slate-50">
+                            <!-- JS ile doldurulacak -->
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">Hekim Seçimi</label>
+                        <select id="modalDoctorSelect" required class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-teal-500 focus:outline-none bg-slate-50">
+                            <!-- JS ile doldurulacak -->
+                        </select>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1.5">Randevu Tarihi</label>
+                            <input type="date" id="modalDate" required class="w-full px-3.5 py-3 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-teal-500 focus:outline-none bg-slate-50">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1.5">Saat Seçimi</label>
+                            <select id="modalTime" required class="w-full px-3.5 py-3 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-teal-500 focus:outline-none bg-slate-50">
+                                <option value="09:30">09:30</option>
+                                <option value="10:15">10:15</option>
+                                <option value="11:00">11:00</option>
+                                <option value="14:00">14:00</option>
+                                <option value="15:30">15:30</option>
+                                <option value="16:15">16:15</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1.5">Adınız Soyadınız</label>
+                            <input type="text" id="patientName" required placeholder="Ad Soyad" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-teal-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1.5">Telefon Numaranız</label>
+                            <input type="tel" id="patientPhone" required placeholder="05XX XXX XX XX" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-teal-500 focus:outline-none">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full py-3.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm shadow-lg shadow-teal-600/20 transition cursor-pointer mt-2">
+                        Randevuyu Onayla
+                    </button>
+                </form>
+            </div>
+
+            <!-- Randevu Onay Mesajı -->
+            <div id="appointmentSuccess" class="hidden text-center py-6 space-y-4">
+                <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto text-3xl">
+                    <i class="fa-solid fa-check"></i>
+                </div>
+                <h4 class="text-xl font-extrabold text-slate-900">Randevunuz Oluşturuldu!</h4>
+                <p id="successDetails" class="text-sm text-slate-600 bg-slate-50 p-4 rounded-2xl border border-slate-200 leading-relaxed"></p>
+                <button onclick="closeAppointmentModal()" class="px-6 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-bold cursor-pointer">Tamam</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const clinicsData = [
+            { id: 'kardiyoloji', name: 'Kardiyoloji', category: 'dahili', icon: 'fa-heart-pulse', desc: 'Kalp ve damar hastalıkları tanı, EKG, EKO ve ritim holter takibi.', doctor: 'Prof. Dr. Selim Karahan' },
+            { id: 'dahiliye', name: 'İç Hastalıkları (Dahiliye)', category: 'dahili', icon: 'fa-stethoscope', desc: 'Diyabet, hipertansiyon, tiroid ve genel sağlık taramaları.', doctor: 'Uzm. Dr. Zeynep Aksoy' },
+            { id: 'ortopedi', name: 'Ortopedi ve Travmatoloji', category: 'cerrahi', icon: 'fa-bone', desc: 'Eklem ağrıları, spor yaralanmaları ve artroskopik cerrahi.', doctor: 'Op. Dr. Mert Yıldırım' },
+            { id: 'goz', name: 'Göz Hastalıkları', category: 'cerrahi', icon: 'fa-eye', desc: 'Katarakt, lazer tedavileri ve detaylı retina muayenesi.', doctor: 'Op. Dr. Elif Demirtaş' },
+            { id: 'cocuk', name: 'Çocuk Sağlığı ve Hastalıkları', category: 'cocuk', icon: 'fa-baby', desc: 'Yenidoğan takibi, aşılama ve çocukluk çağı enfeksiyonları.', doctor: 'Uzm. Dr. Canan Öztürk' },
+            { id: 'kadin', name: 'Kadın Hastalıkları ve Doğum', category: 'cocuk', icon: 'fa-person-pregnant', desc: 'Gebelik takibi, jinekolojik muayene ve ultrasonografi.', doctor: 'Op. Dr. Aylin Kaya' },
+            { id: 'noroloji', name: 'Nöroloji', category: 'dahili', icon: 'fa-brain', desc: 'Baş ağrısı, migren, baş dönmesi ve EEG/EMG incelemeleri.', doctor: 'Uzm. Dr. Hakan Arslan' },
+            { id: 'radyoloji', name: 'Radyoloji ve Görüntüleme', category: 'tani', icon: 'fa-x-ray', desc: 'Açık MR, Bilgisayarlı Tomografi, Doppler USG ve Mamografi.', doctor: 'Uzm. Dr. Burak Şahin' }
+        ];
+
+        const doctorsData = [
+            { name: 'Prof. Dr. Selim Karahan', branch: 'Kardiyoloji', exp: '22 Yıl Deneyim', clinicId: 'kardiyoloji', initials: 'SK' },
+            { name: 'Uzm. Dr. Zeynep Aksoy', branch: 'İç Hastalıkları', exp: '14 Yıl Deneyim', clinicId: 'dahiliye', initials: 'ZA' },
+            { name: 'Op. Dr. Mert Yıldırım', branch: 'Ortopedi ve Travmatoloji', exp: '16 Yıl Deneyim', clinicId: 'ortopedi', initials: 'MY' },
+            { name: 'Uzm. Dr. Canan Öztürk', branch: 'Çocuk Sağlığı', exp: '12 Yıl Deneyim', clinicId: 'cocuk', initials: 'CÖ' }
+        ];
+
+        let currentCategory = 'all';
+
+        function renderClinics() {
+            const grid = document.getElementById('clinicsGrid');
+            const search = document.getElementById('clinicSearch').value.toLowerCase().trim();
+            const noMsg = document.getElementById('noClinicMsg');
+
+            const filtered = clinicsData.filter(c => {
+                const matchCat = currentCategory === 'all' || c.category === currentCategory;
+                const matchText = c.name.toLowerCase().includes(search) || c.desc.toLowerCase().includes(search);
+                return matchCat && matchText;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                noMsg.classList.remove('hidden');
+                return;
+            }
+
+            noMsg.classList.add('hidden');
+            grid.innerHTML = filtered.map(c => `
+                <div class="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid ${c.icon}"></i>
+                        </div>
+                        <h3 class="font-bold text-slate-900 text-lg">${c.name}</h3>
+                        <p class="text-slate-500 text-xs mt-2 leading-relaxed">${c.desc}</p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+                        <span class="text-xs font-semibold text-slate-600">${c.doctor}</span>
+                        <button onclick="openAppointmentModal('${c.id}')" class="text-xs font-bold text-teal-600 hover:text-teal-800 cursor-pointer">
+                            Randevu <i class="fa-solid fa-arrow-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderDoctors() {
+            const grid = document.getElementById('doctorsGrid');
+            grid.innerHTML = doctorsData.map(d => `
+                <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200/80 text-center hover:bg-white hover:shadow-lg transition">
+                    <div class="w-20 h-20 rounded-full bg-gradient-to-tr from-teal-600 to-teal-400 text-white font-extrabold text-xl flex items-center justify-center mx-auto mb-4 shadow-md">
+                        ${d.initials}
+                    </div>
+                    <h3 class="font-bold text-slate-900 text-base">${d.name}</h3>
+                    <div class="text-teal-600 text-xs font-bold mt-1">${d.branch}</div>
+                    <div class="text-slate-400 text-xs mt-1">${d.exp}</div>
+                    <button onclick="openAppointmentModal('${d.clinicId}')" class="mt-5 w-full py-2.5 rounded-xl bg-white border border-slate-200 hover:border-teal-600 hover:text-teal-600 text-xs font-bold transition cursor-pointer">
+                        Randevu Al
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function setCategory(cat, btn) {
+            currentCategory = cat;
+            document.querySelectorAll('.cat-btn').forEach(b => {
+                b.classList.remove('bg-teal-600', 'text-white');
+                b.classList.add('bg-white', 'text-slate-600', 'border', 'border-slate-200');
+            });
+            btn.classList.remove('bg-white', 'text-slate-600', 'border', 'border-slate-200');
+            btn.classList.add('bg-teal-600', 'text-white');
+            renderClinics();
+        }
+
+        function filterClinics() {
+            renderClinics();
+        }
+
+        function populateModalSelects() {
+            const clinicSelect = document.getElementById('modalClinicSelect');
+            clinicSelect.innerHTML = clinicsData.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+            updateDoctorsDropdown();
+        }
+
+        function updateDoctorsDropdown() {
+            const clinicId = document.getElementById('modalClinicSelect').value;
+            const clinic = clinicsData.find(c => c.id === clinicId);
+            const docSelect = document.getElementById('modalDoctorSelect');
+            docSelect.innerHTML = `<option value="${clinic.doctor}">${clinic.doctor}</option>`;
+        }
+
+        function openAppointmentModal(clinicId = null) {
+            const modal = document.getElementById('appointmentModal');
+            document.getElementById('appointmentFormContainer').classList.remove('hidden');
+            document.getElementById('appointmentSuccess').classList.add('hidden');
+
+            const tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            document.getElementById('modalDate').value = tomorrow.toISOString().split('T')[0];
+
+            if (clinicId) {
+                document.getElementById('modalClinicSelect').value = clinicId;
+                updateDoctorsDropdown();
+            }
+            modal.classList.remove('hidden');
+        }
+
+        function closeAppointmentModal() {
+            document.getElementById('appointmentModal').classList.add('hidden');
+        }
+
+        function submitAppointment(e) {
+            e.preventDefault();
+            const clinicText = document.getElementById('modalClinicSelect').options[document.getElementById('modalClinicSelect').selectedIndex].text;
+            const doctor = document.getElementById('modalDoctorSelect').value;
+            const date = document.getElementById('modalDate').value;
+            const time = document.getElementById('modalTime').value;
+            const name = document.getElementById('patientName').value;
+
+            document.getElementById('appointmentFormContainer').classList.add('hidden');
+            document.getElementById('appointmentSuccess').classList.remove('hidden');
+            document.getElementById('successDetails').innerHTML = `
+                Sayın <strong>${name}</strong>,<br>
+                <strong>${clinicText}</strong> bölümü <strong>${doctor}</strong> için<br>
+                <strong>${date}</strong> tarihinde saat <strong>${time}</strong> randevunuz onaylanmıştır.
+            `;
+        }
+
+        function queryResults(e) {
+            e.preventDefault();
+            const tc = document.getElementById('tcInput').value.trim();
+            const barcode = document.getElementById('barcodeInput').value.trim();
+            const output = document.getElementById('resultOutput');
+
+            output.classList.remove('hidden');
+            if (tc === '11111111111' && barcode === '202601') {
+                output.innerHTML = `
+                    <div class="bg-slate-800/90 border border-teal-500/40 rounded-2xl p-5">
+                        <div class="flex justify-between items-center border-b border-slate-700 pb-3 mb-4">
+                            <div>
+                                <div class="text-xs text-teal-400 font-bold">SONUÇ ONAYLANDI</div>
+                                <div class="font-bold text-white text-sm">Biyokimya & Hemogram Paneli</div>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold">Tamamlandı</span>
+                        </div>
+                        <div class="space-y-2.5 text-xs">
+                            <div class="flex justify-between py-1.5 border-b border-slate-700/60">
+                                <span class="text-slate-300">Glukoz (Açlık Kan Şekeri)</span>
+                                <span class="font-bold text-white">92 mg/dL <span class="text-emerald-400 font-normal">(Normal: 70-100)</span></span>
+                            </div>
+                            <div class="flex justify-between py-1.5 border-b border-slate-700/60">
+                                <span class="text-slate-300">Hemoglobin (HGB)</span>
+                                <span class="font-bold text-white">14.2 g/dL <span class="text-emerald-400 font-normal">(Normal: 12-16)</span></span>
+                            </div>
+                            <div class="flex justify-between py-1.5">
+                                <span class="text-slate-300">D Vitamini (25-OH)</span>
+                                <span class="font-bold text-amber-300">24 ng/mL <span class="text-amber-400 font-normal">(Sınırda Düşük)</span></span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else {
+                output.innerHTML = `
+                    <div class="bg-rose-950/60 border border-rose-500/40 rounded-2xl p-4 text-xs text-rose-200">
+                        <i class="fa-solid fa-triangle-exclamation mr-2 text-rose-400"></i>Girilen T.C. Kimlik Numarası ve Barkod bilgisine ait kayıt bulunamadı. Demo için <strong>11111111111</strong> ve <strong>202601</strong> kullanabilirsiniz.
+                    </div>
+                `;
+            }
+        }
+
+        // Başlangıç yüklemeleri
+        renderClinics();
+        renderDoctors();
+        populateModalSelects();
+    </script>
+</body>
+</html>
